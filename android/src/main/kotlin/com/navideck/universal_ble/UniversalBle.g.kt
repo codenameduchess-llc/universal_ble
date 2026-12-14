@@ -1511,20 +1511,38 @@ data class PeripheralAndroidOptions (
    * Note: If this is enabled with `addManufacturerDataInScanResponse`, ensure
    * the combined data fits within the scan response's 31-byte limit.
    */
-  val addServicesInScanResponse: Boolean? = null
+  val addServicesInScanResponse: Boolean? = null,
+  /**
+   * Service data to advertise, keyed by service UUID. Android only: Apple
+   * platforms cannot put service data in an advertisement.
+   *
+   * Service data keyed by a 128-bit UUID costs 20 bytes plus the data, so it
+   * rarely fits in the primary advertisement beside a 128-bit service UUID;
+   * see [addServiceDataInScanResponse].
+   */
+  val serviceData: Map<String, ByteArray>? = null,
+  /**
+   * Put [serviceData] in the scan response instead of the primary
+   * advertisement. Both are capped at 31 bytes.
+   */
+  val addServiceDataInScanResponse: Boolean? = null
 )
  {
   companion object {
     fun fromList(pigeonVar_list: List<Any?>): PeripheralAndroidOptions {
       val addManufacturerDataInScanResponse = pigeonVar_list[0] as Boolean?
       val addServicesInScanResponse = pigeonVar_list[1] as Boolean?
-      return PeripheralAndroidOptions(addManufacturerDataInScanResponse, addServicesInScanResponse)
+      val serviceData = pigeonVar_list[2] as Map<String, ByteArray>?
+      val addServiceDataInScanResponse = pigeonVar_list[3] as Boolean?
+      return PeripheralAndroidOptions(addManufacturerDataInScanResponse, addServicesInScanResponse, serviceData, addServiceDataInScanResponse)
     }
   }
   fun toList(): List<Any?> {
     return listOf(
       addManufacturerDataInScanResponse,
       addServicesInScanResponse,
+      serviceData,
+      addServiceDataInScanResponse,
     )
   }
   override fun equals(other: Any?): Boolean {
@@ -1535,17 +1553,19 @@ data class PeripheralAndroidOptions (
       return true
     }
     val other = other as PeripheralAndroidOptions
-    return UniversalBlePigeonUtils.deepEquals(this.addManufacturerDataInScanResponse, other.addManufacturerDataInScanResponse) && UniversalBlePigeonUtils.deepEquals(this.addServicesInScanResponse, other.addServicesInScanResponse)
+    return UniversalBlePigeonUtils.deepEquals(this.addManufacturerDataInScanResponse, other.addManufacturerDataInScanResponse) && UniversalBlePigeonUtils.deepEquals(this.addServicesInScanResponse, other.addServicesInScanResponse) && UniversalBlePigeonUtils.deepEquals(this.serviceData, other.serviceData) && UniversalBlePigeonUtils.deepEquals(this.addServiceDataInScanResponse, other.addServiceDataInScanResponse)
   }
 
   override fun hashCode(): Int {
     var result = javaClass.hashCode()
     result = 31 * result + UniversalBlePigeonUtils.deepHash(this.addManufacturerDataInScanResponse)
     result = 31 * result + UniversalBlePigeonUtils.deepHash(this.addServicesInScanResponse)
+    result = 31 * result + UniversalBlePigeonUtils.deepHash(this.serviceData)
+    result = 31 * result + UniversalBlePigeonUtils.deepHash(this.addServiceDataInScanResponse)
     return result
   }
   override fun toString(): String {
-    return "PeripheralAndroidOptions(addManufacturerDataInScanResponse=$addManufacturerDataInScanResponse, addServicesInScanResponse=$addServicesInScanResponse)"
+    return "PeripheralAndroidOptions(addManufacturerDataInScanResponse=$addManufacturerDataInScanResponse, addServicesInScanResponse=$addServicesInScanResponse, serviceData=$serviceData, addServiceDataInScanResponse=$addServiceDataInScanResponse)"
   }
 }
 

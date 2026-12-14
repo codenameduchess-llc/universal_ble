@@ -1237,7 +1237,9 @@ class PeripheralAndroidOptions {
   // Constructs an object setting all fields.
   explicit PeripheralAndroidOptions(
     const bool* add_manufacturer_data_in_scan_response,
-    const bool* add_services_in_scan_response);
+    const bool* add_services_in_scan_response,
+    const ::flutter::EncodableMap* service_data,
+    const bool* add_service_data_in_scan_response);
 
   const bool* add_manufacturer_data_in_scan_response() const;
   void set_add_manufacturer_data_in_scan_response(const bool* value_arg);
@@ -1252,6 +1254,22 @@ class PeripheralAndroidOptions {
   const bool* add_services_in_scan_response() const;
   void set_add_services_in_scan_response(const bool* value_arg);
   void set_add_services_in_scan_response(bool value_arg);
+
+  // Service data to advertise, keyed by service UUID. Android only: Apple
+  // platforms cannot put service data in an advertisement.
+  //
+  // Service data keyed by a 128-bit UUID costs 20 bytes plus the data, so it
+  // rarely fits in the primary advertisement beside a 128-bit service UUID;
+  // see [addServiceDataInScanResponse].
+  const ::flutter::EncodableMap* service_data() const;
+  void set_service_data(const ::flutter::EncodableMap* value_arg);
+  void set_service_data(const ::flutter::EncodableMap& value_arg);
+
+  // Put [serviceData] in the scan response instead of the primary
+  // advertisement. Both are capped at 31 bytes.
+  const bool* add_service_data_in_scan_response() const;
+  void set_add_service_data_in_scan_response(const bool* value_arg);
+  void set_add_service_data_in_scan_response(bool value_arg);
 
   bool operator==(const PeripheralAndroidOptions& other) const;
   bool operator!=(const PeripheralAndroidOptions& other) const;
@@ -1272,6 +1290,8 @@ class PeripheralAndroidOptions {
   friend class PigeonInternalCodecSerializer;
   std::optional<bool> add_manufacturer_data_in_scan_response_;
   std::optional<bool> add_services_in_scan_response_;
+  std::optional<::flutter::EncodableMap> service_data_;
+  std::optional<bool> add_service_data_in_scan_response_;
 };
 
 

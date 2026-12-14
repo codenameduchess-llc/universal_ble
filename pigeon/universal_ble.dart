@@ -431,9 +431,23 @@ class PeripheralAndroidOptions {
   /// Note: If this is enabled with `addManufacturerDataInScanResponse`, ensure
   /// the combined data fits within the scan response's 31-byte limit.
   bool? addServicesInScanResponse;
+
+  /// Service data to advertise, keyed by service UUID. Android only: Apple
+  /// platforms cannot put service data in an advertisement.
+  ///
+  /// Service data keyed by a 128-bit UUID costs 20 bytes plus the data, so it
+  /// rarely fits in the primary advertisement beside a 128-bit service UUID;
+  /// see [addServiceDataInScanResponse].
+  Map<String, Uint8List>? serviceData;
+
+  /// Put [serviceData] in the scan response instead of the primary
+  /// advertisement. Both are capped at 31 bytes.
+  bool? addServiceDataInScanResponse;
   PeripheralAndroidOptions({
     this.addManufacturerDataInScanResponse,
     this.addServicesInScanResponse,
+    this.serviceData,
+    this.addServiceDataInScanResponse,
   });
 }
 

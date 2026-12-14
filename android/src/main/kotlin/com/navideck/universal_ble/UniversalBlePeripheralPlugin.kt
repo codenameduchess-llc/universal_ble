@@ -664,6 +664,16 @@ class UniversalBlePeripheralPlugin(
                 if (addServicesInScanResponse) scanResponseBuilder else advertiseDataBuilder
             services.forEach { servicesBuilder.addServiceUuid(ParcelUuid.fromString(it)) }
 
+            val serviceDataBuilder =
+                if (platformConfig?.android?.addServiceDataInScanResponse == true) {
+                    scanResponseBuilder
+                } else {
+                    advertiseDataBuilder
+                }
+            platformConfig?.android?.serviceData?.forEach { (uuid, data) ->
+                serviceDataBuilder.addServiceData(ParcelUuid.fromString(uuid), data)
+            }
+
             bluetoothLeAdvertiser?.startAdvertising(
                 advertiseSettings,
                 advertiseDataBuilder.build(),

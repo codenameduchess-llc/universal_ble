@@ -2494,9 +2494,13 @@ PeripheralAndroidOptions::PeripheralAndroidOptions() {}
 
 PeripheralAndroidOptions::PeripheralAndroidOptions(
   const bool* add_manufacturer_data_in_scan_response,
-  const bool* add_services_in_scan_response)
+  const bool* add_services_in_scan_response,
+  const EncodableMap* service_data,
+  const bool* add_service_data_in_scan_response)
  : add_manufacturer_data_in_scan_response_(add_manufacturer_data_in_scan_response ? std::optional<bool>(*add_manufacturer_data_in_scan_response) : std::nullopt),
-    add_services_in_scan_response_(add_services_in_scan_response ? std::optional<bool>(*add_services_in_scan_response) : std::nullopt) {}
+    add_services_in_scan_response_(add_services_in_scan_response ? std::optional<bool>(*add_services_in_scan_response) : std::nullopt),
+    service_data_(service_data ? std::optional<EncodableMap>(*service_data) : std::nullopt),
+    add_service_data_in_scan_response_(add_service_data_in_scan_response ? std::optional<bool>(*add_service_data_in_scan_response) : std::nullopt) {}
 
 const bool* PeripheralAndroidOptions::add_manufacturer_data_in_scan_response() const {
   return add_manufacturer_data_in_scan_response_ ? &(*add_manufacturer_data_in_scan_response_) : nullptr;
@@ -2524,11 +2528,39 @@ void PeripheralAndroidOptions::set_add_services_in_scan_response(bool value_arg)
 }
 
 
+const EncodableMap* PeripheralAndroidOptions::service_data() const {
+  return service_data_ ? &(*service_data_) : nullptr;
+}
+
+void PeripheralAndroidOptions::set_service_data(const EncodableMap* value_arg) {
+  service_data_ = value_arg ? std::optional<EncodableMap>(*value_arg) : std::nullopt;
+}
+
+void PeripheralAndroidOptions::set_service_data(const EncodableMap& value_arg) {
+  service_data_ = value_arg;
+}
+
+
+const bool* PeripheralAndroidOptions::add_service_data_in_scan_response() const {
+  return add_service_data_in_scan_response_ ? &(*add_service_data_in_scan_response_) : nullptr;
+}
+
+void PeripheralAndroidOptions::set_add_service_data_in_scan_response(const bool* value_arg) {
+  add_service_data_in_scan_response_ = value_arg ? std::optional<bool>(*value_arg) : std::nullopt;
+}
+
+void PeripheralAndroidOptions::set_add_service_data_in_scan_response(bool value_arg) {
+  add_service_data_in_scan_response_ = value_arg;
+}
+
+
 EncodableList PeripheralAndroidOptions::ToEncodableList() const {
   EncodableList list;
-  list.reserve(2);
+  list.reserve(4);
   list.push_back(add_manufacturer_data_in_scan_response_ ? EncodableValue(*add_manufacturer_data_in_scan_response_) : EncodableValue());
   list.push_back(add_services_in_scan_response_ ? EncodableValue(*add_services_in_scan_response_) : EncodableValue());
+  list.push_back(service_data_ ? EncodableValue(*service_data_) : EncodableValue());
+  list.push_back(add_service_data_in_scan_response_ ? EncodableValue(*add_service_data_in_scan_response_) : EncodableValue());
   return list;
 }
 
@@ -2542,11 +2574,19 @@ PeripheralAndroidOptions PeripheralAndroidOptions::FromEncodableList(const Encod
   if (!encodable_add_services_in_scan_response.IsNull()) {
     decoded.set_add_services_in_scan_response(std::get<bool>(encodable_add_services_in_scan_response));
   }
+  auto& encodable_service_data = list[2];
+  if (!encodable_service_data.IsNull()) {
+    decoded.set_service_data(std::get<EncodableMap>(encodable_service_data));
+  }
+  auto& encodable_add_service_data_in_scan_response = list[3];
+  if (!encodable_add_service_data_in_scan_response.IsNull()) {
+    decoded.set_add_service_data_in_scan_response(std::get<bool>(encodable_add_service_data_in_scan_response));
+  }
   return decoded;
 }
 
 bool PeripheralAndroidOptions::operator==(const PeripheralAndroidOptions& other) const {
-  return PigeonInternalDeepEquals(add_manufacturer_data_in_scan_response_, other.add_manufacturer_data_in_scan_response_) && PigeonInternalDeepEquals(add_services_in_scan_response_, other.add_services_in_scan_response_);
+  return PigeonInternalDeepEquals(add_manufacturer_data_in_scan_response_, other.add_manufacturer_data_in_scan_response_) && PigeonInternalDeepEquals(add_services_in_scan_response_, other.add_services_in_scan_response_) && PigeonInternalDeepEquals(service_data_, other.service_data_) && PigeonInternalDeepEquals(add_service_data_in_scan_response_, other.add_service_data_in_scan_response_);
 }
 
 bool PeripheralAndroidOptions::operator!=(const PeripheralAndroidOptions& other) const {
@@ -2557,6 +2597,8 @@ size_t PeripheralAndroidOptions::Hash() const {
   size_t result = 1;
   result = result * 31 + PigeonInternalDeepHash(add_manufacturer_data_in_scan_response_);
   result = result * 31 + PigeonInternalDeepHash(add_services_in_scan_response_);
+  result = result * 31 + PigeonInternalDeepHash(service_data_);
+  result = result * 31 + PigeonInternalDeepHash(add_service_data_in_scan_response_);
   return result;
 }
 
@@ -2574,6 +2616,20 @@ std::ostream& operator<<(
   os << ", add_services_in_scan_response: ";
   if (obj.add_services_in_scan_response_) {
     os << PigeonInternalToString(*obj.add_services_in_scan_response_);
+  }
+  else {
+    os << "null";
+  }
+  os << ", service_data: ";
+  if (obj.service_data_) {
+    os << PigeonInternalToString(*obj.service_data_);
+  }
+  else {
+    os << "null";
+  }
+  os << ", add_service_data_in_scan_response: ";
+  if (obj.add_service_data_in_scan_response_) {
+    os << PigeonInternalToString(*obj.add_service_data_in_scan_response_);
   }
   else {
     os << "null";

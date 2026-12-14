@@ -1366,39 +1366,57 @@ struct PeripheralAndroidOptions: Hashable, CustomStringConvertible {
   /// Note: If this is enabled with `addManufacturerDataInScanResponse`, ensure
   /// the combined data fits within the scan response's 31-byte limit.
   var addServicesInScanResponse: Bool? = nil
+  /// Service data to advertise, keyed by service UUID. Android only: Apple
+  /// platforms cannot put service data in an advertisement.
+  ///
+  /// Service data keyed by a 128-bit UUID costs 20 bytes plus the data, so it
+  /// rarely fits in the primary advertisement beside a 128-bit service UUID;
+  /// see [addServiceDataInScanResponse].
+  var serviceData: [String: FlutterStandardTypedData]? = nil
+  /// Put [serviceData] in the scan response instead of the primary
+  /// advertisement. Both are capped at 31 bytes.
+  var addServiceDataInScanResponse: Bool? = nil
 
 
   // swift-format-ignore: AlwaysUseLowerCamelCase
   static func fromList(_ pigeonVar_list: [Any?]) -> PeripheralAndroidOptions? {
     let addManufacturerDataInScanResponse: Bool? = nilOrValue(pigeonVar_list[0])
     let addServicesInScanResponse: Bool? = nilOrValue(pigeonVar_list[1])
+    let serviceData: [String: FlutterStandardTypedData]? = nilOrValue(pigeonVar_list[2])
+    let addServiceDataInScanResponse: Bool? = nilOrValue(pigeonVar_list[3])
 
     return PeripheralAndroidOptions(
       addManufacturerDataInScanResponse: addManufacturerDataInScanResponse,
-      addServicesInScanResponse: addServicesInScanResponse
+      addServicesInScanResponse: addServicesInScanResponse,
+      serviceData: serviceData,
+      addServiceDataInScanResponse: addServiceDataInScanResponse
     )
   }
   func toList() -> [Any?] {
     return [
       addManufacturerDataInScanResponse,
       addServicesInScanResponse,
+      serviceData,
+      addServiceDataInScanResponse,
     ]
   }
   static func == (lhs: PeripheralAndroidOptions, rhs: PeripheralAndroidOptions) -> Bool {
     if Swift.type(of: lhs) != Swift.type(of: rhs) {
       return false
     }
-    return UniversalBlePigeonInternal.deepEquals(lhs.addManufacturerDataInScanResponse, rhs.addManufacturerDataInScanResponse) && UniversalBlePigeonInternal.deepEquals(lhs.addServicesInScanResponse, rhs.addServicesInScanResponse)
+    return UniversalBlePigeonInternal.deepEquals(lhs.addManufacturerDataInScanResponse, rhs.addManufacturerDataInScanResponse) && UniversalBlePigeonInternal.deepEquals(lhs.addServicesInScanResponse, rhs.addServicesInScanResponse) && UniversalBlePigeonInternal.deepEquals(lhs.serviceData, rhs.serviceData) && UniversalBlePigeonInternal.deepEquals(lhs.addServiceDataInScanResponse, rhs.addServiceDataInScanResponse)
   }
 
   func hash(into hasher: inout Hasher) {
     hasher.combine("PeripheralAndroidOptions")
     UniversalBlePigeonInternal.deepHash(value: addManufacturerDataInScanResponse, hasher: &hasher)
     UniversalBlePigeonInternal.deepHash(value: addServicesInScanResponse, hasher: &hasher)
+    UniversalBlePigeonInternal.deepHash(value: serviceData, hasher: &hasher)
+    UniversalBlePigeonInternal.deepHash(value: addServiceDataInScanResponse, hasher: &hasher)
   }
 
   public var description: String {
-    return "PeripheralAndroidOptions(addManufacturerDataInScanResponse: \(String(describing: addManufacturerDataInScanResponse)), addServicesInScanResponse: \(String(describing: addServicesInScanResponse)))"
+    return "PeripheralAndroidOptions(addManufacturerDataInScanResponse: \(String(describing: addManufacturerDataInScanResponse)), addServicesInScanResponse: \(String(describing: addServicesInScanResponse)), serviceData: \(String(describing: serviceData)), addServiceDataInScanResponse: \(String(describing: addServiceDataInScanResponse)))"
   }
 }
 
